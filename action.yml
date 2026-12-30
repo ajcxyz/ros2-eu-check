@@ -1,0 +1,21 @@
+name: ros2-eu-check
+description: Check a ROS 2 workspace and its SBOM for gaps against the EU Cyber Resilience Act and Machinery Regulation
+author: Andreu Juvilla
+branding: { icon: shield, color: gray-dark }
+inputs:
+  path: { description: Workspace folder, default: "." }
+  sbom: { description: CycloneDX JSON or SPDX 2.x JSON file to check, default: "" }
+  fail-on: { description: "error, warning or never", default: error }
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}/src
+        WS_PATH: ${{ inputs.path }}
+        SBOM: ${{ inputs.sbom }}
+        FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        args=(check "$WS_PATH" --format github --fail-on "$FAIL_ON")
+        if [ -n "$SBOM" ]; then args+=(--sbom "$SBOM"); fi
+        python3 -m ros2_eu_check "${args[@]}"

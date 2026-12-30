@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ros2-eu-check"
+version = "0.1.0"
+description = "Check a ROS 2 workspace and its SBOM for gaps against the EU Cyber Resilience Act and Machinery Regulation"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Andreu Juvilla" }]
+keywords = ["ros2", "robotics", "sbom", "cyclonedx", "cyber-resilience-act", "machinery-regulation"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/ajcxyz/ros2-eu-check"
+
+[project.scripts]
+ros2-eu-check = "ros2_eu_check.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
